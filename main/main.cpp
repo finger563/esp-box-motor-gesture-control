@@ -66,8 +66,10 @@ extern "C" void app_main(void) {
   box.set_log_level(espp::Logger::Verbosity::INFO);
   logger.info("Running on {}", box.box_type());
 
-  // initialize the sound
-  if (!box.initialize_sound()) {
+  // initialize the sound (playback only)
+  auto audio_config = espp::EspBox::default_audio_config();
+  audio_config.recording_enabled = false;
+  if (!box.initialize_audio(audio_config)) {
     logger.error("Failed to initialize sound!");
     return;
   }
