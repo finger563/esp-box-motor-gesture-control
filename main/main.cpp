@@ -195,12 +195,6 @@ extern "C" void app_main(void) {
     auto orientation = imu->get_orientation();
     auto gravity_vector = imu->get_gravity_vector();
 
-    auto box_type = box.box_type();
-    if (box_type == espp::EspBox::BoxType::BOX) {
-      std::swap(gravity_vector.x, gravity_vector.y);
-      gravity_vector.y = -gravity_vector.y; // flip y axis
-    }
-
     // compute the angle of the device with respect to the y axis
     espp::Vector2f grav_2d(gravity_vector.x, gravity_vector.y);
     // only update the angle if the magnitude of the 2d gravity vector is above
